@@ -2,14 +2,20 @@ import { Component, EventEmitter, Output } from '@angular/core';
 //parce que dans liste.html,on va utiliser la balise <app-carte-evenement></app-carte-evenement>
 import { CarteEvenement } from '../../composants/carte-evenement/carte-evenement';
 import { Evenement } from '../../modeles/evenement';
+import { FormsModule } from '@angular/forms';
+import { FiltreEvenementsPipe } from '../../pipes/filtre-evenements-pipe';
+import { TriEvenementsPipe } from '../../pipes/tri-evenements-pipe';
 @Component({//décorateur qui permet se déclarer un composant angular
   selector: 'app-liste',//nom de la balise html qui permet d'utiliser ce composant
-  imports: [CarteEvenement],
+  imports: [CarteEvenement,FormsModule,FiltreEvenementsPipe,TriEvenementsPipe],
   templateUrl: './liste.html', 
   styleUrl: './liste.css',  
 })
 
 export class Liste {
+  recherche = '';
+  categorie = 'toutes';
+  tri: 'dateAsc' | 'dateDesc' | 'places' = 'dateAsc';
   @Output() evenementSelectionne = new EventEmitter<Evenement>();
   favoris: Evenement[] = [];
   //declaration d'un tableau qui contient les infos des evenements

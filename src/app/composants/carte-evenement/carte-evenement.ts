@@ -4,9 +4,11 @@
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 //importer l'interface Evenement
 import { Evenement } from '../../modeles/evenement';
-
+import { DatePipe } from '@angular/common';
+import { BadgeCategorie } from '../badge-categorie/badge-categorie';
+import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 @Component({
-  imports: [],
+  imports: [DatePipe , BadgeCategorie,EtatPlacesPipe ],
   selector: 'app-carte-evenement',
   styleUrl: './carte-evenement.css',
   templateUrl: './carte-evenement.html',
@@ -22,6 +24,10 @@ export class CarteEvenement {
   get termine(): boolean {
     //vérifier que l'événement existe et que sa date est passée
     return this.evenement !== null && this.evenement.date.getTime() < Date.now();
+  }
+  //calculer le nombre de places encore disponibles pour un evenement
+  get restantes(): number {
+    return this.evenement ? this.evenement.capacite - this.evenement.placesReservees : 0;
   }
   //ajouter un événement aux favoris
   ajouterFavori() {

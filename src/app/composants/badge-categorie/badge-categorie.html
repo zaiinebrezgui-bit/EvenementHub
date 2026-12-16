@@ -1,0 +1,7 @@
+@switch (categorie) {
+  @case ('atelier') { <span class="badge badge--atelier">{{ categorie | uppercase }}</span> }
+  @case ('conference') { <span class="badge badge--conference">{{ categorie | uppercase }}</span> }
+  @case ('competition') { <span class="badge badge--competition">{{ categorie | uppercase }}</span> }
+  @case ('sortie') { <span class="badge badge--sortie">{{ categorie | uppercase }}</span> }
+  @default { <span class="badge badge--autre">{{ categorie | uppercase }}</span> }
+}

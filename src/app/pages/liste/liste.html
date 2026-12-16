@@ -1,12 +1,41 @@
-<!--section qui contient toutes les cartes des événements-->
+<!-- section principale qui contient la liste des evenements -->
 <section class="liste-evenements">
+  <!-- afficher le nombre total de favoris -->
   <p class="favoris">Favoris : {{ favoris.length }}</p>
+  <!-- conteneur des champs de recherche filtrage et tri -->
+  <div class="controles">
+    <!-- champ de recherche-->
+    <input [(ngModel)]="recherche" placeholder="Rechercher par titre ou club...">
+    <!-- liste deroulante pour choisir une catégorie -->
+    <select [(ngModel)]="categorie">
+      <option value="toutes">Toutes</option>
+      <option value="atelier">Atelier</option>
+      <option value="conference">Conférence</option>
+      <option value="competition">Compétition</option>
+      <option value="sortie">Sortie</option>
+    </select>
+    <!-- liste deroulante pour choisir le type de tri -->
+    <select [(ngModel)]="tri">
+      <option value="dateAsc">Date croissante</option>
+      <option value="dateDesc">Date décroissante</option>
+      <option value="places">Places restantes</option>
+    </select>
+  </div>
+  <!--conteneur qui affiche les cartes des evenements -->
   <div class="grille">
-    <!--@for permet de parcourir le tableau evenements-->
-    <!--e représente l'evenement actuel pendant le parcours-->
-    <!--track e.id permet à angular de connaitre chaque événement grace à son identifiant-->
-    @for (e of evenements; track e.id) { <!--track e.id : l'identifiant est unique, Angular s'en sert pour savoir quelle carte correspond à quel événement-->
-      <app-carte-evenement [evenement]="e" (favori)="ajouterFavori($event)" (selectionne)="selectionner($event)"></app-carte-evenement>
+    <!--parcourir le tableau des evenements appliquer le filtre puis le tri -->
+    @for (e of evenements | filtreEvenements:recherche:categorie | triEvenements:tri; track e.id) {
+       <!--appeler le composant CarteEvenement et lui envoyer l'evenement actuel -->
+      <!--recevoir l'evenement favori et appeler la methode ajouterFavori -->
+      <!--recevoir l'evenement selectionné et appeler la methode selectionner -->
+      <app-carte-evenement 
+      [evenement]="e" 
+      (favori)="ajouterFavori($event)" 
+      (selectionne)="selectionner($event)">
+    </app-carte-evenement>
+    <!--afficher ce message si aucun evenement ne correspond à la recherche -->
+    } @empty {
+      <p class="liste-vide">Aucun événement ne correspond à votre recherche</p>
     }
   </div>
 </section>

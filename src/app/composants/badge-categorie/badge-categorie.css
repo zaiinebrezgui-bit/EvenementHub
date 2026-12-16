@@ -1,0 +1,11 @@
+.badge {
+  padding: 5px;
+  color: white;
+  font-weight: bold;
+  border-radius: 5px;
+}
+.badge--atelier { background: #1f6fd1; }
+.badge--conference { background: #7a3db8; }
+.badge--competition { background: #dd0031; }
+.badge--sortie { background: #1f8a5b; }
+.badge--autre { background: #6b6b80; }

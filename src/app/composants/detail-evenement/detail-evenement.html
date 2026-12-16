@@ -1,11 +1,13 @@
 @if (evenement) {
   <aside class="detail-evenement">
+    <app-badge-categorie [categorie]="evenement.categorie"></app-badge-categorie>
     <h2>{{ evenement.titre }}</h2>
     <p>{{ evenement.description }}</p>
     <p>Club : {{ evenement.club }}</p>
     <p>Lieu : {{ evenement.lieu }}</p>
-    <p>Catégorie : {{ evenement.categorie }}</p>
+    <p>Date : {{ evenement.date | date:'dd/MM/yyyy HH:mm' }}</p>
     <p>Places réservées : {{ evenement.placesReservees }} / {{ evenement.capacite }}</p>
+    <p>{{ restantes | etatPlaces }}</p>
     <div class="barre">
       <div class="barre-remplie" [style.width.%]="taux"></div>
     </div>
