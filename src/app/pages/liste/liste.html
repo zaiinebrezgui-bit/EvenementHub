@@ -30,8 +30,7 @@
       <!--recevoir l'evenement selectionné et appeler la methode selectionner -->
       <app-carte-evenement 
       [evenement]="e" 
-      (favori)="ajouterFavori($event)" 
-      (selectionne)="selectionner($event)">
+      (favori)="ajouterFavori($event)" >
     </app-carte-evenement>
     <!--afficher ce message si aucun evenement ne correspond à la recherche -->
     } @empty {

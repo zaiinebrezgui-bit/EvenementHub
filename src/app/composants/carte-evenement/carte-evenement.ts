@@ -7,8 +7,9 @@ import { Evenement } from '../../modeles/evenement';
 import { DatePipe } from '@angular/common';
 import { BadgeCategorie } from '../badge-categorie/badge-categorie';
 import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
+import { RouterLink } from '@angular/router';
 @Component({
-  imports: [DatePipe , BadgeCategorie,EtatPlacesPipe ],
+  imports: [DatePipe , BadgeCategorie,EtatPlacesPipe ,RouterLink],
   selector: 'app-carte-evenement',
   styleUrl: './carte-evenement.css',
   templateUrl: './carte-evenement.html',
@@ -18,8 +19,6 @@ export class CarteEvenement {
   @Input() evenement: Evenement | null = null;//Evenement | null : parce que notre composant peut ne pas encore avoir reçu d'événement
   //envoyer un événement au parent lorsqu'on ajoute un favori
   @Output() favori = new EventEmitter<Evenement>();
-  //envoyer un événement au parent lorsqu'on sélectionne une carte
-  @Output() selectionne = new EventEmitter<Evenement>();
   //une propriété qui indique si l'événement est terminé
   get termine(): boolean {
     //vérifier que l'événement existe et que sa date est passée
@@ -35,14 +34,6 @@ export class CarteEvenement {
     if (this.evenement) {
       //envoyer l'événement au composant parent
       this.favori.emit(this.evenement);
-    }
-  }
-  //afficher les détails d'un événement
-  voirDetail() {
-    // Vérifier que l'événement existe
-    if (this.evenement) {
-      // Envoyer l'événement sélectionné au composant parent
-      this.selectionne.emit(this.evenement);
     }
   }
 }

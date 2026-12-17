@@ -1,0 +1,8 @@
+<h1>Connexion</h1>
+<p>Comptes de démonstration : etudiant@iset.tn / etudiant123 et club@iset.tn / club123</p>
+<input type="email" [(ngModel)]="email" placeholder="E-mail">
+<input type="password" [(ngModel)]="motDePasse" placeholder="Mot de passe">
+@if (erreur) {
+  <p class="erreur">{{ erreur }}</p>
+}
+<button (click)="seConnecter()" [disabled]="!email || !motDePasse">Se connecter</button>

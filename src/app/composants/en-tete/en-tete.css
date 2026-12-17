@@ -1,0 +1,30 @@
+.en-tete { 
+    display: flex; 
+    align-items: center; 
+    gap: 24px; 
+    padding: 12px 24px; 
+    background: #1b1b2f; 
+    color: #fff; 
+}
+.menu { 
+    display: flex; 
+    gap: 8px; 
+    flex: 1; 
+}
+.en-tete a { 
+    color: #fff; 
+    text-decoration: none; 
+    padding: 6px 14px; 
+    border-radius: 6px; 
+}
+.en-tete a:hover { 
+    background: #262640; 
+}
+.en-tete a.actif { 
+    background: #dd0031; 
+}
+.compte { 
+    display: flex; 
+    align-items: center; 
+    gap: 12px; 
+}

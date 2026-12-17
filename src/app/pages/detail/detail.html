@@ -1,0 +1,13 @@
+@if (evenement) {
+  <app-detail-evenement [evenement]="evenement"></app-detail-evenement>
+  @if (complet) {
+    <p class="info">Cet événement est complet.</p>
+  } @else if (termine) {
+    <p class="info">Cet événement est terminé.</p>
+  } @else {
+    <a [routerLink]="['/evenements', evenement.id, 'reserver']">Réserver</a>
+  }
+} @else {
+  <p>Événement introuvable.</p>
+}
+<a routerLink="/evenements">Retour à la liste</a>

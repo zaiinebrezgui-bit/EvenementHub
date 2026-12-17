@@ -12,6 +12,6 @@
     </p>
     <p>{{ restantes | etatPlaces }}</p>
     <button (click)="ajouterFavori()">Ajouter aux favoris</button>
-    <button (click)="voirDetail()">Voir le détail</button>
+    <a [routerLink]="['/evenements', evenement.id]">Voir le détail</a>
   </article>
 }
