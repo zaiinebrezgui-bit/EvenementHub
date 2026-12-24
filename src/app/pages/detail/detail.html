@@ -1,4 +1,6 @@
 @if (evenement) {
+  <!--Afficher les informations détaillées de l'événement -->
+  <!--Envoyer l'événement au composant DetailEvenement -->
   <app-detail-evenement [evenement]="evenement"></app-detail-evenement>
   @if (dejaReserve) {
     <p class="info">Vous êtes déjà inscrit</p>

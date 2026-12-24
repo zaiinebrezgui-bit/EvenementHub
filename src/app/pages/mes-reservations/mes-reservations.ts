@@ -12,9 +12,13 @@ import { Reservations } from '../../services/reservations';
   styleUrl: './mes-reservations.css',
 })
 export class MesReservations {
+  //récupérer le service Session pour connaître l'utilisateur connecté
   session = inject(Session);
+  //récupérer le service Evenements pour retrouver les informations des événements
   evenements = inject(Evenements);
+  //récupérer le service Reservations pour consulter et annuler les réservations
   reservations = inject(Reservations);
+  //getter qui retourne les réservations de l'utilisateur connecté
   get mesReservations(): Reservation[] {
     return this.reservations.deUtilisateur(this.session.utilisateur()?.email ?? '');
   }

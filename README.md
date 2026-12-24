@@ -1,59 +1,59 @@
 # EvenementHub
+## 1. Installation et lancement
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.1.8.
+### Prérequis
+- Node.js
+- Angular CLI version 22
+- npm
 
-## Development server
+### Installation des dépendances
+```bash
+npm install
+```
 
-To start a local development server, run:
-
+### Lancement du serveur
 ```bash
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Ouvrir ensuite le navigateur à l'adresse : `http://localhost:4200/`
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
-
+### Compilation du projet
 ```bash
 ng build
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
+## 2. Comptes de démonstration
 
-## Running unit tests
+**Compte étudiant :**
+- Email : `etudiant@iset.tn`
+- Mot de passe : `etudiant123`
 
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
+**Compte organisateur :**
+- Email : `club@iset.tn`
+- Mot de passe : `club123`
 
-```bash
-ng test
-```
+## 3. Exigences fonctionnelles réalisées
 
-## Running end-to-end tests
+- **EF-01 :** Structure générale de l'application avec en-tête, navigation et pied de page. — Réalisée.
+- **EF-02 :** Affichage des événements sous forme de cartes avec leurs catégories et gestion des favoris. — Réalisée.
+- **EF-03 :** Recherche, filtrage par catégorie et tri des événements. — Réalisée.
+- **EF-04 :** Affichage des détails d'un événement et des places disponibles. — Réalisée.
+- **EF-05 :** Authentification des utilisateurs et gestion des rôles étudiant et organisateur. — Réalisée.
+- **EF-06 :** Réservation des places avec validation du formulaire. — Réalisée.
+- **EF-07 :** Consultation et annulation des réservations. — Réalisée.
+- **EF-08 :** Création et publication d'un nouvel événement par l'organisateur. — Réalisée.
+- **EF-09 :** Gestion des pages inexistantes avec une page 404. — Réalisée.
 
-For end-to-end (e2e) testing, run:
+## 4. Bonus réalisés
 
-```bash
-ng e2e
-```
+Aucun bonus supplémentaire réalisé.
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+## 5. Difficultés rencontrées
 
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- La compréhension de l'organisation d'un projet Angular et des composants standalone.
+- La communication entre les composants parents et enfants.
+- La mise en place de l'authentification et de la gestion des rôles.
+- La création des formulaires réactifs et des validateurs personnalisés.
+- La gestion des réservations et la mise à jour automatique des places disponibles.
+- L'utilisation des services et des signals pour partager et gérer les données.

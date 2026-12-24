@@ -1,5 +1,6 @@
 import { Component,inject } from '@angular/core';
 import { ReactiveFormsModule,FormControl,FormGroup ,Validators} from '@angular/forms';
+//importer le validateur qui vérifie que la date est dans le futur
 import { dateFuture } from '../../validateurs/date-future';
 import { Router} from '@angular/router';
 import { Evenements } from '../../services/evenements';
@@ -11,7 +12,9 @@ import { Categorie } from '../../modeles/evenement';
   templateUrl: './nouvel-evenement.html',
 })
 export class NouvelEvenement {
+  //récupérer le service Evenements pour ajouter un nouvel événement
   private evenements = inject(Evenements);
+  //récupérer Router pour rediriger après la publication
   private router = inject(Router);
   confirmation = '';
   form = new FormGroup({
@@ -45,11 +48,13 @@ export class NouvelEvenement {
   get capacite() { 
     return this.form.controls.capacite; 
   }
+  //la méthode qui sera exécutée lors de la soumission du formulaire
   envoyer() {
     if (this.form.invalid) {
       this.form.markAllAsTouched();
       return;
     }
+    // Récupérer toutes les valeurs saisies dans le formulaire
     const v = this.form.getRawValue();
     const cree = this.evenements.ajouter({
       id: 0,

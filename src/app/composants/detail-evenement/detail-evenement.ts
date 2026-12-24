@@ -11,13 +11,14 @@ import { EtatPlacesPipe } from '../../pipes/etat-places-pipe';
 })
 export class DetailEvenement {
   @Input() evenement: Evenement | null = null;
-
+  //calculer le taux de réservation
   get taux(): number {
     if (!this.evenement) {
       return 0;
     }
     return Math.round((this.evenement.placesReservees / this.evenement.capacite) * 100);
   }
+  //calculer les places restantes
   get restantes(): number {
     return this.evenement ? this.evenement.capacite - this.evenement.placesReservees : 0;
   }

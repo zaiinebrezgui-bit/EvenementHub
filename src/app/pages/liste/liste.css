@@ -2,11 +2,6 @@
 .liste-evenements {
     display: grid;/*organiser les éléments en grille*/
     grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-    /*Créer automatiquement des colonnes :
-    auto-fill : remplir l'espace disponible avec des colonnes
-    minmax(260px, 1fr) : chaque colonne a une largeur minimale de 260px
-    et peut s'agrandir pour occuper l'espace disponible
-    */
     gap: 16px; /*espace entre les cartes*/
     padding: 24px; /*espace interieur*/
 }

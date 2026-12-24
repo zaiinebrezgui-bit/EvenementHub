@@ -1,12 +1,17 @@
 @if (evenement) {
   <h1>Réservation : {{ evenement.titre }}</h1>
+  <!-- Vérifier si un message de confirmation existe -->
   @if (confirmation) {
     <p class="succes">{{ confirmation }}</p>
     <a routerLink="/mes-reservations">Voir mes réservations</a>
-  } @else if (dejaReserve) {
+  } 
+  <!-- Vérifier si l'utilisateur a déjà réservé cet événement -->
+  @else if (dejaReserve) {
     <p class="succes">Vous avez déjà réservé pour cet événement.</p>
     <a routerLink="/mes-reservations">Voir mes réservations</a>
-  } @else {
+  }
+  <!-- Sinon afficher le formulaire -->
+  @else {
     <p>Places restantes : {{ restantes }}</p>
     <form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
 
@@ -58,7 +63,6 @@
           <input type="checkbox" formControlName="reglement">
           J'accepte le règlement du club
         </label>
-
         @if (reglement.invalid && reglement.touched) {
           <p class="erreur">Vous devez accepter le règlement.</p>
         }

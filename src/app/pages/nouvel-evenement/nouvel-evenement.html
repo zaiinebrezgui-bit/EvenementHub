@@ -2,10 +2,16 @@
 @if (confirmation) {
   <p class="succes">{{ confirmation }}</p>
 }
+<!-- Relier le formulaire HTML au FormGroup du TypeScript -->
+<!-- Appeler envoyer() lorsque le formulaire est soumis -->
+<!--on utilise novalidate parce qu'on veut laisser
+Angular gérer la validation et afficher nos propres 
+messages d'erreur-->
 <form [formGroup]="form" (ngSubmit)="envoyer()" novalidate>
   <div class="champ">
     <label for="titre">Titre (5 à 60 caractères)</label>
     <input id="titre" formControlName="titre">
+    <!-- Afficher les erreurs si le titre est invalide et touché -->
     @if (titre.invalid && titre.touched) {
       <p class="erreur">
         @if (titre.errors?.['required']) { Le titre est obligatoire. }
@@ -14,6 +20,7 @@
       </p>
     }
   </div>
+  <!-- Regrouper le champ description et ses erreurs -->
   <div class="champ">
     <label for="description">Description</label>
     <textarea id="description" rows="4" formControlName="description"></textarea>
@@ -24,6 +31,7 @@
       </p>
     }
   </div>
+  <!-- Regrouper le champ catégorie et ses erreurs -->
   <div class="champ">
     <label for="categorie">Catégorie</label>
     <select id="categorie" formControlName="categorie">
@@ -37,6 +45,7 @@
       <p class="erreur">Choisissez une catégorie.</p>
     }
   </div>
+  <!-- Regrouper le champ club et son erreur -->
   <div class="champ">
     <label for="club">Club organisateur</label>
     <input id="club" formControlName="club">
@@ -44,6 +53,7 @@
       <p class="erreur">Le club est obligatoire.</p>
     }
   </div>
+  <!-- Regrouper le champ lieu et son erreur -->
   <div class="champ">
     <label for="lieu">Lieu</label>
     <input id="lieu" formControlName="lieu">
@@ -51,6 +61,7 @@
       <p class="erreur">Le lieu est obligatoire.</p>
     }
   </div>
+  <!-- Regrouper le champ date et ses erreurs -->
   <div class="champ">
     <label for="date">Date et heure</label>
     <input id="date" type="datetime-local" formControlName="date">
@@ -61,6 +72,7 @@
       </p>
     }
   </div>
+  <!-- Regrouper le champ capacité et ses erreurs -->
   <div class="champ">
     <label for="capacite">Capacité (minimum 5)</label>
     <input id="capacite" type="number" formControlName="capacite">
@@ -72,8 +84,10 @@
       </p>
     }
   </div>
+  <!-- Regrouper la case à cocher gratuit -->
   <div class="champ">
     <label><input type="checkbox" formControlName="gratuit"> Événement gratuit</label>
   </div>
+  <!-- Bouton de soumission désactivé tant que le formulaire est invalide -->
   <button type="submit" [disabled]="form.invalid">Publier</button>
 </form>

@@ -1,5 +1,5 @@
 //afficher la catégorie d'un evenement sous forme de badge
-import { Component ,input,Input} from '@angular/core';
+import { Component ,Input} from '@angular/core';
 //on ajoute UpperCasePipe pour pouvoir l'utiliser dans le HTML
 import { UpperCasePipe } from '@angular/common';
 @Component({
@@ -9,6 +9,7 @@ import { UpperCasePipe } from '@angular/common';
   templateUrl: './badge-categorie.html',
 })
 export class BadgeCategorie {
-  //valeur initiale est une chaîne vide
+  //recevoir la categorie envoyée par le composant parent(carte-evenement)
+  //valeur initiale est une chaine vide
   @Input() categorie='';
 }

@@ -4,7 +4,8 @@
     border: 2px solid #dd0031; 
     border-radius: 8px; 
 }
-.barre { height: 10px; 
+.barre { 
+    height: 10px; 
     background: #dadae3; 
     border-radius: 5px; 
     overflow: hidden; 

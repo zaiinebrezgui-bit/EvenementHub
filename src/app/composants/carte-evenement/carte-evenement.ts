@@ -2,7 +2,6 @@
 //@Output() : permet à l'enfant de communiquer avec son parent
 //@Input() : recevoir des données depuis le parent
 import { Component, EventEmitter, Input, Output } from '@angular/core';
-//importer l'interface Evenement
 import { Evenement } from '../../modeles/evenement';
 import { DatePipe } from '@angular/common';
 import { BadgeCategorie } from '../badge-categorie/badge-categorie';
@@ -15,7 +14,7 @@ import { RouterLink } from '@angular/router';
   templateUrl: './carte-evenement.html',
 })
 export class CarteEvenement {
-  //recevoir un événement depuis le composant parent
+  //recevoir un événement depuis le composant parent(liste)
   @Input() evenement: Evenement | null = null;//Evenement | null : parce que notre composant peut ne pas encore avoir reçu d'événement
   //envoyer un événement au parent lorsqu'on ajoute un favori
   @Output() favori = new EventEmitter<Evenement>();
