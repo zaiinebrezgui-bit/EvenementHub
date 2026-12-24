@@ -1,1 +1,11 @@
 <h1>Mes réservations</h1>
+@for (r of mesReservations; track r.id) {
+  <article class="carte-reservation">
+    <h2>{{ evenements.trouver(r.evenementId)?.titre }}</h2>
+    <p>Date de l'événement : {{ evenements.trouver(r.evenementId)?.date | date:'dd/MM/yyyy HH:mm' }}</p>
+    <p>{{ r.nbPlaces }} place(s) · réservé le {{ r.dateReservation | date:'dd/MM/yyyy' }}</p>
+    <button (click)="reservations.annuler(r.id)">Annuler</button>
+  </article>
+} @empty {
+  <p>Vous n'avez aucune réservation. <a routerLink="/evenements">Parcourir les événements</a></p>
+}

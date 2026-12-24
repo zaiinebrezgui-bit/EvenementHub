@@ -1,20 +1,29 @@
 <header class="en-tete">
   <h1>EventHub</h1>
   <nav class="menu">
+    <!-- Lien vers la liste des événements -->
+    <!-- Ajouter la classe actif lorsque cette route est active -->
     <a routerLink="/evenements" routerLinkActive="actif">Événements</a>
+    <!--si l'utilisateur est connecté -->
     @if(session.estConnecte()){
-      <a routerLink="/mes-reservations" routerLinkActive="actif">>Mes réservations</a>
+      <a routerLink="/mes-reservations" routerLinkActive="actif">Mes réservations ({{ nbReservations }})</a>
     }
+    <!--si l'utilisateur possède le rôle organisateur -->
     @if(session.role()==='organisateur'){
       <a routerLink="/organisateur/nouveau" routerLinkActive="actif">Nouvel événement</a>
     }
   </nav>
   <div class="compte">
+    <!--si l'utilisateur est connecté -->
     @if(session.estConnecte()){
+      <!-- Afficher le nom de l'utilisateur connecté -->
       <span>{{session.utilisateur()?.nom}}</span>
+      <!-- Appeler la méthode deconnexion lorsque l'utilisateur clique sur le bouton -->
       <button (click)="deconnecter()">Déconnexion</button>
     }
+    <!--si l'utilisateur n'est pas connecté -->
     @else{
+      <!-- Afficher le lien vers la page de connexion -->
       <a routerLink="/connexion" routerLinkActive="actif">Connexion</a>
     }
   </div>

@@ -5,6 +5,7 @@
   <!-- conteneur des champs de recherche filtrage et tri -->
   <div class="controles">
     <!-- champ de recherche-->
+    <!--(ngModel)]="recherche":relie le champ HTML à la variable recherche-->
     <input [(ngModel)]="recherche" placeholder="Rechercher par titre ou club...">
     <!-- liste deroulante pour choisir une catégorie -->
     <select [(ngModel)]="categorie">
@@ -24,10 +25,10 @@
   <!--conteneur qui affiche les cartes des evenements -->
   <div class="grille">
     <!--parcourir le tableau des evenements appliquer le filtre puis le tri -->
-    @for (e of evenements | filtreEvenements:recherche:categorie | triEvenements:tri; track e.id) {
-       <!--appeler le composant CarteEvenement et lui envoyer l'evenement actuel -->
+    <!--track e.id:identifier chaque événement grâce à son identifiant unique-->
+    @for (e of evenements.liste()| filtreEvenements:recherche:categorie | triEvenements:tri; track e.id) {
+      <!--appeler le composant CarteEvenement et lui envoyer l'evenement actuel -->
       <!--recevoir l'evenement favori et appeler la methode ajouterFavori -->
-      <!--recevoir l'evenement selectionné et appeler la methode selectionner -->
       <app-carte-evenement 
       [evenement]="e" 
       (favori)="ajouterFavori($event)" >

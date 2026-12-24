@@ -3,7 +3,8 @@ import { Utilisateur } from '../modeles/utilisateur';
 import { COMPTES } from '../donnees/comptes';
 @Injectable({providedIn:'root'})
 export class Session {
-  utilisateur = signal<Utilisateur | null>(null);
+  private _utilisateur = signal<Utilisateur | null>(null);
+  readonly utilisateur = this._utilisateur.asReadonly();
   estConnecte(): boolean {
     return this.utilisateur() !== null;
   }
@@ -15,10 +16,10 @@ export class Session {
     if (!compte) {
       return false;
     }
-    this.utilisateur.set({ email: compte.email, nom: compte.nom, role: compte.role });
+    this._utilisateur.set({ email: compte.email, nom: compte.nom, role: compte.role });
     return true;
   }
   deconnecter() {
-    this.utilisateur.set(null);
+    this._utilisateur.set(null);
   }
 }

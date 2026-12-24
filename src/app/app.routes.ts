@@ -28,6 +28,12 @@ export const routes: Routes = [
     title: 'Nouvel événement',
   },
   {
+    path: 'evenements/:id/reserver',
+    loadComponent: () => import('./pages/reservation/reservation').then(m => m.Reservation),
+    canActivate: [authGuard],
+    title: 'Réservation',
+  },
+  {
     path: '**',
     loadComponent: () => import('./pages/introuvable/introuvable').then(m => m.Introuvable),
     title: 'Page introuvable',

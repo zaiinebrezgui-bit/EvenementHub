@@ -2,15 +2,14 @@
 import { Pipe, PipeTransform } from '@angular/core';
 import { Evenement } from '../modeles/evenement';
 @Pipe({
-  name: 'filtreEvenements',//nom du pipe
+  name: 'filtreEvenements',
 })
-//creer classe qui presente le pipe
 //implements PipeTransform oblige la classe à avoir une méthode transform()
 export class FiltreEvenementsPipe implements PipeTransform {
   //la methode transform recoit 3 paramètres
-  // evenements:tableau des evenements
-  // recherche:texte saisie par l'utilisateur
-  // categorie: choisie par l'utilisateur
+  //evenements:tableau des evenements
+  //recherche:texte saisie par l'utilisateur
+  //categorie:choisie par l'utilisateur
   //retourne un tableau d'evenements filtrés
   transform(evenements: Evenement[], recherche: string, categorie: string): Evenement[] {
     //transforme le texte de recherche en miniscule pour rendre la recherche insensible aux majus et minus

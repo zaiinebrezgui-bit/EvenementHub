@@ -2,10 +2,15 @@
 <main>
   <router-outlet />
 </main>
+<!-- Charger le pied de page lorsque son emplacement devient visible -->
 @defer (on viewport) {
   <app-pied-page></app-pied-page>
-} @placeholder {
+} 
+<!-- Afficher un contenu temporaire avant le chargement -->
+@placeholder {
   <div class="pied-page-placeholder">...</div>
-} @loading {
+} 
+<!-- Afficher un message pendant le chargement si nécessaire -->
+@loading {
   <p>Chargement...</p>
 }
